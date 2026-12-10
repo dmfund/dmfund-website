@@ -50,7 +50,7 @@
     <div class="container">
       <div class="stats">
         <div class="stat reveal">
-          <div class="stat__number" data-target="23">0</div>
+          <div class="stat__number" data-target="21">0</div>
           <div class="stat__label">Active Companies</div>
           <div class="stat__line"></div>
         </div>
@@ -146,10 +146,10 @@
           </div>
         </div>
 
-        <div class="portfolio-card reveal" tabindex="0" data-category="operating">
+        <div class="portfolio-card reveal" tabindex="0" data-category="exited">
           <div class="portfolio-card__image"><img src="images/companies/pacwest.png" alt="PacWest"></div>
           <div class="portfolio-card__body">
-            <span class="portfolio-card__tag">Active</span>
+            <span class="portfolio-card__tag">Exited</span>
             <h3 class="portfolio-card__title">PacWest</h3>
             <p class="portfolio-card__desc">Vancouver, BC, Canada</p>
           </div>
@@ -182,10 +182,10 @@
           </div>
         </div>
 
-        <div class="portfolio-card reveal" tabindex="0" data-category="operating">
+        <div class="portfolio-card reveal" tabindex="0" data-category="exited">
           <div class="portfolio-card__image"><img src="images/companies/canadian-industrial-pumps.jpeg" alt="Canadian Industrial Pumps"></div>
           <div class="portfolio-card__body">
-            <span class="portfolio-card__tag">Active</span>
+            <span class="portfolio-card__tag">Exited</span>
             <h3 class="portfolio-card__title">Canadian Industrial Pumps</h3>
             <p class="portfolio-card__desc">Surrey, BC, Canada</p>
           </div>
@@ -299,6 +299,15 @@
           </div>
         </div>
 
+        <div class="portfolio-card reveal" tabindex="0" data-category="operating">
+          <div class="portfolio-card__image"><img src="images/companies/sycamore-leaf-solutions.svg" alt="Sycamore Leaf Solutions"></div>
+          <div class="portfolio-card__body">
+            <span class="portfolio-card__tag">Active</span>
+            <h3 class="portfolio-card__title">Sycamore Leaf Solutions</h3>
+            <p class="portfolio-card__desc">Fremont, NE</p>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -354,11 +363,11 @@
       {name:'Newbury Franklin Industrials',loc:'Newburyport, MA',lat:42.8126,lng:-70.8773,logo:'newbury-franklin-industrials.png'},
       {name:'Apex Fundraiser',loc:'Phoenix, AZ',lat:33.4484,lng:-112.0740,logo:'apex-fundraiser.png'},
       {name:'ModuleMD',loc:'Grand Blanc, MI',lat:42.9275,lng:-83.6299,logo:'modulemd.png'},
-      {name:'PacWest',loc:'Vancouver, BC',lat:49.2827,lng:-123.1207,logo:'pacwest.png'},
+      {name:'PacWest',loc:'Vancouver, BC',lat:49.2827,lng:-123.1207,logo:'pacwest.png',exited:true},
       {name:'Shorelife Brands',loc:'Reynolds, GA',lat:32.5585,lng:-84.0960,logo:'shorelife-brands.svg'},
       {name:'Atlantic Duct Cleaning',loc:'Fairfax, VA',lat:38.8530,lng:-77.2995,logo:'atlantic-duct-cleaning.jpeg'},
       {name:'Footage Tools',loc:'Vaughan, ON',lat:43.8361,lng:-79.4981,logo:'footage-tools.svg'},
-      {name:'Canadian Industrial Pumps',loc:'Surrey, BC',lat:49.1913,lng:-122.8490,logo:'canadian-industrial-pumps.jpeg'},
+      {name:'Canadian Industrial Pumps',loc:'Surrey, BC',lat:49.1913,lng:-122.8490,logo:'canadian-industrial-pumps.jpeg',exited:true},
       {name:'Foster Heating & Cooling',loc:'Victoria, BC',lat:48.4284,lng:-123.3656,logo:'foster-heating-cooling.jpeg'},
       {name:'Westisle Heating & Cooling',loc:'Duncan, BC',lat:48.7787,lng:-123.7079,logo:'westisle-heating-cooling.png'},
       {name:'Otonom Solutions',loc:'Montreal, QC',lat:45.5017,lng:-73.5673,logo:'otonom-solutions.png'},
@@ -370,7 +379,8 @@
       {name:'Three Rivers Therapy',loc:'Kennewick, WA',lat:46.2112,lng:-119.1372,logo:'three-rivers-therapy.png'},
       {name:'Cyber Data Pros',loc:'Atlanta, GA',lat:33.7560,lng:-84.3960,logo:'cyber-data-pros.jpeg'},
       {name:'Protek Safety & Controls',loc:'Calgary, AB',lat:51.0447,lng:-114.0719,logo:'protek-safety-controls.png'},
-      {name:'TWE Solutions',loc:'El Segundo, CA',lat:33.9192,lng:-118.4165,logo:'twe-solutions.png'}
+      {name:'TWE Solutions',loc:'El Segundo, CA',lat:33.9192,lng:-118.4165,logo:'twe-solutions.png'},
+      {name:'Sycamore Leaf Solutions',loc:'Fremont, NE',lat:41.4333,lng:-96.4981,logo:'sycamore-leaf-solutions.svg'}
     ];
     // Group nearby companies (within ~0.15 deg ≈ 10mi)
     var groups = [];
