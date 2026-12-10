@@ -30,9 +30,11 @@
     });
   }
 
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // --- Reveal on scroll ---
   var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && revealEls.length > 0) {
+  if (!reduceMotion && 'IntersectionObserver' in window && revealEls.length > 0) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -55,6 +57,7 @@
     var duration = 1200;
     var start = performance.now();
     var isDecimal = String(target).includes('.');
+    if (reduceMotion) { el.textContent = prefix + target + suffix; return; }
     (function step(ts) {
       var progress = Math.min((ts - start) / duration, 1);
       var eased = 1 - Math.pow(1 - progress, 3);
@@ -65,7 +68,9 @@
   }
 
   var statNums = document.querySelectorAll('.stat__number[data-target]');
-  if ('IntersectionObserver' in window && statNums.length > 0) {
+  if (reduceMotion) {
+    statNums.forEach(animateStat);
+  } else if ('IntersectionObserver' in window && statNums.length > 0) {
     var statObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -106,4 +111,21 @@
       }
     });
   });
+})();
+
+/* Direction 1 motion: subtle hero parallax on scroll. Skipped when reduced motion is requested. */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var bg = document.querySelector('.hero__bg');
+  if (!bg) return;
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = Math.min(window.scrollY, 900);
+      bg.style.marginTop = (y * 0.18) + 'px';
+      ticking = false;
+    });
+  }, { passive: true });
 })();

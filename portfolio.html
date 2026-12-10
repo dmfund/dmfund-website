@@ -7,11 +7,11 @@
   <meta name="description" content="Explore the Davis/Macleod portfolio of investments across search funds, direct acquisitions, and co-investments.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="d1 page-portfolio">
 
   <!-- Navigation -->
   <nav class="nav" id="nav">
@@ -311,13 +311,13 @@
         <h2 class="section-title">Portfolio Footprint</h2>
         <p class="section-desc">Our active portfolio spans across North America, with companies in the United States and Canada.</p>
       </div>
-      <div class="reveal" style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border);">
+      <div class="reveal map-frame">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
         <div id="portfolio-map" style="height: 480px; width: 100%; background: var(--surface);"></div>
       </div>
-      <div style="display:flex;gap:24px;justify-content:center;margin-top:16px;font-size:13px;color:#666;">
-        <span><span style="display:inline-block;width:10px;height:10px;background:#3d5a80;border-radius:50;margin-right:6px;vertical-align:middle;border-radius:50%;"></span>Active</span>
-        <span><span style="display:inline-block;width:10px;height:10px;background:#22c55e;border-radius:50%;margin-right:6px;vertical-align:middle;"></span>Exited</span>
+      <div class="map-legend">
+        <span><span class="dot dot--active"></span>Active</span>
+        <span><span class="dot dot--exited"></span>Exited</span>
       </div>
     </div>
   </section>
@@ -328,16 +328,16 @@
       scrollWheelZoom: false,
       zoomControl: true
     }).setView([42, -95], 4);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
       attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
       maxZoom: 16
     }).addTo(map);
-    var accent = '#3d5a80';
-    var exitedColor = '#22c55e';
+    var accent = '#c2a46d';
+    var exitedColor = '#7e9684';
     function makeIcon(color) {
       return L.divIcon({
         className: '',
-        html: '<div style="width:12px;height:12px;background:'+color+';border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.3);"></div>',
+        html: '<div style="width:12px;height:12px;background:'+color+';border:2px solid #0d0f12;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.3);"></div>',
         iconSize: [12, 12],
         iconAnchor: [6, 6]
       });
@@ -396,15 +396,15 @@
       var dotColor = hasActive ? accent : exitedColor;
       var countIcon = group.length > 1 ? L.divIcon({
         className: '',
-        html: '<div style="width:20px;height:20px;background:'+dotColor+';border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.3);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;">'+group.length+'</div>',
+        html: '<div style="width:20px;height:20px;background:'+dotColor+';border:2px solid #0d0f12;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.3);color:#0d0f12;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;">'+group.length+'</div>',
         iconSize: [20, 20],
         iconAnchor: [10, 10]
       }) : (group[0].exited ? exitedIcon : icon);
       var rows = group.map(function(c) {
-        var tag = c.exited ? ' <span style="font-size:10px;color:#9ca3af;font-weight:400;">(Exited)</span>' : '';
+        var tag = c.exited ? ' <span style="font-size:10px;color:var(--text-muted);font-weight:400;">(Exited)</span>' : '';
         return '<div style="display:flex;align-items:center;gap:10px;padding:4px 0;">' +
-          '<img src="images/companies/'+c.logo+'" alt="'+c.name+'" style="width:32px;height:32px;object-fit:contain;border-radius:6px;border:1px solid #e5e7eb;background:#fff;padding:2px;flex-shrink:0;" />' +
-          '<div><strong style="font-size:13px;">'+c.name+'</strong>'+tag+'<br><span style="font-size:11px;color:#666;">'+c.loc+'</span></div></div>';
+          '<img src="images/companies/'+c.logo+'" alt="'+c.name+'" style="width:32px;height:32px;object-fit:contain;border-radius:6px;border:1px solid var(--border);background:#fff;padding:2px;flex-shrink:0;" />' +
+          '<div><strong style="font-size:13px;">'+c.name+'</strong>'+tag+'<br><span style="font-size:11px;color:var(--text-muted);">'+c.loc+'</span></div></div>';
       }).join('');
       var popupContent = '<div style="min-width:190px;">'+rows+'</div>';
       var marker = L.marker([avgLat, avgLng], {icon: countIcon})
