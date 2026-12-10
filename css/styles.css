@@ -271,3 +271,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:
   .hero__actions .btn{flex:1;justify-content:center}
   .stat__number{font-size:clamp(2.8rem,13vw,3.6rem)}
 }
+
+/* Mobile: keep the offset brass frame clear of the right screen edge */
+@media (max-width:860px){
+  .story-visual{margin-right:18px}
+}
