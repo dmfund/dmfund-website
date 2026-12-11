@@ -276,3 +276,28 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:
 @media (max-width:860px){
   .story-visual{margin-right:18px}
 }
+
+/* Story redesign 3: principles card */
+.principles-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:center}
+.pcard-wrap{position:relative;padding:18px 18px 0 0}
+.pcard-wrap::before{content:"";position:absolute;top:0;right:0;left:36px;bottom:18px;border:1px solid var(--accent);opacity:.5;z-index:0}
+.pcard{position:relative;z-index:1;background:var(--surface);border:1px solid var(--border-strong);padding:clamp(30px,3.4vw,48px) clamp(26px,3.4vw,52px) clamp(18px,2vw,28px);box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
+.pcard__head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+.pcard__label{display:inline-flex;align-items:center;gap:14px;font-size:.68rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+.pcard__label::before{content:"";width:28px;height:1px;background:var(--accent)}
+.pcard__mark{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.25rem;line-height:1;color:var(--accent);opacity:.8}
+.principle{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:22px;align-items:start;padding:26px 0;border-bottom:1px solid var(--border)}
+.principle:last-child{border-bottom:0}
+.principle__icon{width:52px;height:52px;display:grid;place-items:center;border:1px solid rgba(194,164,109,.45);border-radius:50%;color:var(--accent-light);background:var(--accent-dim)}
+.principle__icon svg{width:24px;height:24px}
+.principle__body{padding-top:2px}
+.principle__title{font-family:var(--serif);font-weight:500;font-size:clamp(1.45rem,1.8vw,1.7rem);line-height:1.15;margin-bottom:6px;color:var(--text)}
+.principle__desc{color:var(--text-secondary);font-size:.98rem;line-height:1.65}
+@media (max-width:860px){
+  .principles-grid{grid-template-columns:1fr;gap:56px}
+  .pcard-wrap{padding:14px 14px 0 0}
+  .pcard-wrap::before{left:28px;bottom:14px}
+  .principle{grid-template-columns:46px minmax(0,1fr);column-gap:16px;padding:22px 0}
+  .principle__icon{width:46px;height:46px}
+  .principle__icon svg{width:22px;height:22px}
+}
