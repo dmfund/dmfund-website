@@ -301,3 +301,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:
   .principle__icon{width:46px;height:46px}
   .principle__icon svg{width:22px;height:22px}
 }
+
+/* About values: two columns after removing a value */
+.approach-grid--two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin-inline:auto}
+@media (max-width:860px){
+  .approach-grid--two{grid-template-columns:1fr}
+}
