@@ -347,3 +347,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:
 @media (max-width:860px){
   .story-content .section-title,.bio-content .section-title{margin-bottom:20px}
 }
+
+/* About bio: headshot spans the full height of the bio text on desktop */
+@media (min-width:861px){
+  .bio-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}
+  .bio-grid > .reveal:first-child{display:flex;flex-direction:column}
+  .bio-grid .bio-photo--image{position:relative;top:0;flex:1;min-height:0}
+  .bio-grid .bio-photo--image img{height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 20%}
+}
